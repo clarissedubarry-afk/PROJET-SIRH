@@ -32,6 +32,6 @@ use the editor.
 ## Architecture du SIRH
 
 - Les règles métier (lecture/validation du CSV, calculs RH) vivent dans `src/lib/**` en fonctions pures testées à côté (`*.test.ts`) ; les pages dans `src/routes/` ne font qu'afficher. Pourquoi : un projet pédagogique doit rester lisible et vérifiable.
-- Étape 1 : les collaborateurs importés sont gardés dans le navigateur via `src/lib/collaborateurs/store.tsx` (seul point d'accès aux données). Pourquoi : pas de données salariales exposées tant que la connexion n'existe pas ; à l'étape 2, seul ce fichier passe à Lovable Cloud.
+- Les données partagées vivent dans Lovable Cloud ; `src/lib/collaborateurs/store.tsx` reste le seul point d'accès, les droits sont appliqués par la base (salaires dans une table séparée, rôles et espaces dans des tables dédiées). Pourquoi : la base est la seule protection fiable.
 - Le code et les libellés sont en français (noms de variables compris). Pourquoi : l'utilisatrice apprend et doit pouvoir lire le code.
 - Les droits combineront profil d'accès (niveau) et espace métier (module) ; les rôles seront stockés dans une table dédiée, jamais sur le profil.

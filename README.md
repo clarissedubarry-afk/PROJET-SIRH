@@ -4,6 +4,8 @@ projet sirh en
 
 coucou
 
+bonjour
+
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
