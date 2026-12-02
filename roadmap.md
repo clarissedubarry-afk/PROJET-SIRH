@@ -11,3 +11,4 @@
 - [ ] Premier compte RH_ADMIN — attend l'e-mail de l'utilisatrice
 - [ ] Test avec le vrai fichier à 19 colonnes — attend le fichier
 - [ ] Étape 3 — Modules GTA, Paie, Recrutement
+- [x] Importer les lignes en erreur en les signalant (bilan, liste, fiche) avec correction de la fiche — à vérifier avec le compte administrateur RH
