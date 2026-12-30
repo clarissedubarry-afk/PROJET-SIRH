@@ -10,53 +10,133 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CollaborateursRouteImport } from './routes/collaborateurs'
-import { Route as ImportRouteImport } from './routes/import'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedCollaborateursRouteImport } from './routes/_authenticated/collaborateurs'
+import { Route as AuthenticatedComptesRouteImport } from './routes/_authenticated/comptes'
+import { Route as AuthenticatedImportRouteImport } from './routes/_authenticated/import'
+import { Route as AuthenticatedParametresRouteImport } from './routes/_authenticated/parametres'
+import { Route as AuthenticatedVueEnsembleRouteImport } from './routes/_authenticated/vue-ensemble'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CollaborateursRoute = CollaborateursRouteImport.update({
-  id: '/collaborateurs',
-  path: '/collaborateurs',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ImportRoute = ImportRouteImport.update({
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCollaborateursRoute =
+  AuthenticatedCollaborateursRouteImport.update({
+    id: '/collaborateurs',
+    path: '/collaborateurs',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedComptesRoute = AuthenticatedComptesRouteImport.update({
+  id: '/comptes',
+  path: '/comptes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedImportRoute = AuthenticatedImportRouteImport.update({
   id: '/import',
   path: '/import',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedParametresRoute = AuthenticatedParametresRouteImport.update({
+  id: '/parametres',
+  path: '/parametres',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedVueEnsembleRoute =
+  AuthenticatedVueEnsembleRouteImport.update({
+    id: '/vue-ensemble',
+    path: '/vue-ensemble',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/collaborateurs': typeof CollaborateursRoute
-  '/import': typeof ImportRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/collaborateurs': typeof AuthenticatedCollaborateursRoute
+  '/comptes': typeof AuthenticatedComptesRoute
+  '/import': typeof AuthenticatedImportRoute
+  '/parametres': typeof AuthenticatedParametresRoute
+  '/vue-ensemble': typeof AuthenticatedVueEnsembleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/collaborateurs': typeof CollaborateursRoute
-  '/import': typeof ImportRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/collaborateurs': typeof AuthenticatedCollaborateursRoute
+  '/comptes': typeof AuthenticatedComptesRoute
+  '/import': typeof AuthenticatedImportRoute
+  '/parametres': typeof AuthenticatedParametresRoute
+  '/vue-ensemble': typeof AuthenticatedVueEnsembleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/collaborateurs': typeof CollaborateursRoute
-  '/import': typeof ImportRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/collaborateurs': typeof AuthenticatedCollaborateursRoute
+  '/_authenticated/comptes': typeof AuthenticatedComptesRoute
+  '/_authenticated/import': typeof AuthenticatedImportRoute
+  '/_authenticated/parametres': typeof AuthenticatedParametresRoute
+  '/_authenticated/vue-ensemble': typeof AuthenticatedVueEnsembleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/collaborateurs' | '/import'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/collaborateurs'
+    | '/comptes'
+    | '/import'
+    | '/parametres'
+    | '/vue-ensemble'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/collaborateurs' | '/import'
-  id: '__root__' | '/' | '/collaborateurs' | '/import'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/collaborateurs'
+    | '/comptes'
+    | '/import'
+    | '/parametres'
+    | '/vue-ensemble'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/collaborateurs'
+    | '/_authenticated/comptes'
+    | '/_authenticated/import'
+    | '/_authenticated/parametres'
+    | '/_authenticated/vue-ensemble'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CollaborateursRoute: typeof CollaborateursRoute
-  ImportRoute: typeof ImportRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,27 +148,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/collaborateurs': {
-      id: '/collaborateurs'
-      path: '/collaborateurs'
-      fullPath: '/collaborateurs'
-      preLoaderRoute: typeof CollaborateursRouteImport
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/import': {
-      id: '/import'
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/collaborateurs': {
+      id: '/_authenticated/collaborateurs'
+      path: '/collaborateurs'
+      fullPath: '/collaborateurs'
+      preLoaderRoute: typeof AuthenticatedCollaborateursRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/comptes': {
+      id: '/_authenticated/comptes'
+      path: '/comptes'
+      fullPath: '/comptes'
+      preLoaderRoute: typeof AuthenticatedComptesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/import': {
+      id: '/_authenticated/import'
       path: '/import'
       fullPath: '/import'
-      preLoaderRoute: typeof ImportRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedImportRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/parametres': {
+      id: '/_authenticated/parametres'
+      path: '/parametres'
+      fullPath: '/parametres'
+      preLoaderRoute: typeof AuthenticatedParametresRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/vue-ensemble': {
+      id: '/_authenticated/vue-ensemble'
+      path: '/vue-ensemble'
+      fullPath: '/vue-ensemble'
+      preLoaderRoute: typeof AuthenticatedVueEnsembleRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCollaborateursRoute: typeof AuthenticatedCollaborateursRoute
+  AuthenticatedComptesRoute: typeof AuthenticatedComptesRoute
+  AuthenticatedImportRoute: typeof AuthenticatedImportRoute
+  AuthenticatedParametresRoute: typeof AuthenticatedParametresRoute
+  AuthenticatedVueEnsembleRoute: typeof AuthenticatedVueEnsembleRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCollaborateursRoute: AuthenticatedCollaborateursRoute,
+  AuthenticatedComptesRoute: AuthenticatedComptesRoute,
+  AuthenticatedImportRoute: AuthenticatedImportRoute,
+  AuthenticatedParametresRoute: AuthenticatedParametresRoute,
+  AuthenticatedVueEnsembleRoute: AuthenticatedVueEnsembleRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CollaborateursRoute: CollaborateursRoute,
-  ImportRoute: ImportRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
