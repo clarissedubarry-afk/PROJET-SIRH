@@ -144,6 +144,32 @@
   --sidebar-ring: oklch(0.72 0.13 50);
 }
 
+/* Palette V2 des accès, y compris les dialogues rendus dans le body. */
+:root.dark:has([data-acces-v2]) {
+  --background: #242424;
+  --foreground: #F2F2F2;
+  --card: #303030;
+  --card-foreground: #F2F2F2;
+  --popover: #303030;
+  --popover-foreground: #F2F2F2;
+  --primary: #E5E5E5;
+  --primary-foreground: #111111;
+  --secondary: #3A3A3A;
+  --secondary-foreground: #F2F2F2;
+  --muted: #393939;
+  --muted-foreground: #C2C2C2;
+  --accent-foreground: #111111;
+  --success-foreground: #111111;
+  --border: #4A4A4A;
+  --input: #505050;
+  --ring: #B5B5B5;
+  --sidebar: #182E25;
+  --sidebar-foreground: #E5E5E5;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #203D32;
+  --sidebar-accent-foreground: #F2F2F2;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

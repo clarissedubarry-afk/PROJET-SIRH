@@ -57,7 +57,7 @@ function PageNouveauMotDePasse() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div data-acces-v2="" className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="surface w-full max-w-md p-8">
         <h1 className="font-display text-2xl">{invitation ? "Choisissez votre mot de passe" : "Nouveau mot de passe"}</h1>
         {lienValide ? (

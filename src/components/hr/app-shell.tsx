@@ -53,6 +53,7 @@ function CadreApplication({ children }: { children: ReactNode }) {
   const liens = liensVisibles(droits, ecranOuvert);
   return (
     <div
+      data-acces-v2={["/comptes", "/parametres", "/vue-ensemble"].includes(chemin.replace(/\/$/, "")) ? "" : undefined}
       className={`min-h-screen md:grid md:grid-cols-[16rem_1fr] print:block ${recrutement ? "espace-recrutement" : chemin.startsWith("/gta") ? "espace-gta module-gta bg-background" : ""}`}
     >
       <aside className="sticky top-0 hidden h-screen overflow-y-auto flex-col print:hidden! bg-sidebar text-sidebar-foreground md:flex">
